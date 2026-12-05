@@ -1,0 +1,108 @@
+# Programs and clusters. Active clusters are checked and shown on the dashboard. Their prompts live
+# in the Sheet's Prompts tab: curated files (`curate`), the blog topic pool and the discovery pool.
+# A blog's cluster is its blogs.csv `cluster` column, matched to a cluster's key, name or labels
+# (ignoring case, spaces and punctuation). match_terms (case-insensitive substring, first cluster
+# wins) assign GSC queries, and blogs whose cluster column is empty. labels also name the WordPress
+# categories of each cluster, for blogs fetched from WordPress that aren't in blogs.csv yet.
+# Example clusters for a fictional edtech: replace them with your own programmes.
+clusters:
+  # fde and genai are the core set (38 prompts since 2026-11-11): frozen, so select keeps their active
+  # prompts exactly as they are and the trend stays comparable. New prompts come from new clusters.
+  - key: fde
+    name: Forward Deployed Engineer
+    labels: ["Forward Deployed Engineering"]
+    active: true
+    frozen: true
+    weight: 1.0
+    match_terms: ["forward deployed", "fde", "solutions engineer"]
+  - key: genai
+    name: Generative AI
+    labels: ["Agentic AI"]
+    active: true
+    frozen: true
+    weight: 1.0
+    match_terms: ["generative ai", "genai", "gen ai", "llm", "prompt engineering", "agentic ai", "ai engineer"]
+  # weight scales a prompt's score against the flagship FDE and GenAI programmes (1.0)
+  # A cluster with a programme is drafted for that programme: the LLM gets its description, and a
+  # related blog only as context. Example descriptions.
+  - key: aiops
+    name: AI Operations
+    labels: ["AI Powered Operations", "Supply Chain Management", "Business Operations"]
+    active: true
+    weight: 0.8
+    match_terms: ["aiops", "ai operations", "mlops", "llmops", "ai automation"]
+    programme: AI-Powered Operations
+    partner: Harbor Business School
+    partner_terms: ["harbor business school", "harbor bschool"]
+    description: >-
+      An online programme with Harbor Business School for professionals in India on using AI in operations
+      management: supply chain, logistics, inventory and process decisions.
+    anchor_terms: ["ai operations", "operations management", "supply chain", "logistics"]
+  - key: quantum
+    name: Quantum Computing
+    active: true
+    weight: 0.6
+    match_terms: ["quantum"]
+    programme: Applied Quantum Computing & AI
+    partner: Metro Tech
+    partner_terms: ["metro tech", "mtech"]
+    description: >-
+      An online programme with Metro Tech for learners in India on applied quantum computing and
+      its use with AI: quantum algorithms, programming and careers in quantum computing.
+    anchor_terms: ["quantum computing", "quantum"]
+  - key: aimarketing
+    name: AI Marketing
+    labels: ["AI Powered Marketing"]
+    active: true
+    weight: 0.7
+    match_terms: ["ai marketing", "marketing", "marketer"]
+    programme: AI Marketing
+    description: >-
+      An online programme for marketers in India on using AI in marketing: content, SEO, performance
+      marketing and analytics.
+    anchor_terms: ["ai marketing", "digital marketing", "marketing"]
+  - key: aipm
+    name: AI Product Management
+    labels: ["AI Product Mgmt", "AI Powered Product Management"]
+    active: true
+    weight: 0.6
+    match_terms: ["ai product manag", "product manager", "product management"]
+    programme: AI Product Management
+    description: >-
+      An online programme for professionals in India on managing AI products: product strategy,
+      discovery and delivery for AI and LLM features.
+    anchor_terms: ["ai product management", "ai product manager", "product management", "product manager"]
+
+# Branded queries (our own brands) are dropped from GSC candidates: they don't measure reach.
+brand_terms: ["acmepro", "acmehub", "interview bit", "acme"]
+
+# Competitor brands: kept, and tagged competitor=yes in the Prompts tab.
+# Starter list; review it against the competing domains seen in Checks.
+competitors:
+  - fde hub
+  - fde.hub
+  - upgrad
+  - simplilearn
+  - great learning
+  - coursera
+  - udemy
+  - edureka
+  - intellipaat
+  - naresh it
+  - nareshit
+  - learnbay
+  - applied ai course
+  - appliedaicourse
+  - analytics vidhya
+  - geeksforgeeks
+  - masai
+  - almabetter
+  - newton school
+  - coding ninjas
+  - pw skills
+  - physics wallah
+  - iit
+  - iisc
+  - nptel
+  - deeplearning.ai
+  - datacamp

@@ -1,0 +1,95 @@
+# Cost guard: hard cap on SERP calls in one run (retries count). 500 fits the core and topic pool
+# (~200 prompts) plus the weekly discovery pool (50), with retries and the end-of-run retry pass; the
+# DataForSEO fallback has its own cap (max_fallback_calls).
+max_serp_calls: 500
+# Bright Data checks and probes run on this many workers at once (other providers one at a time).
+concurrency: 6
+# Prompt sets `check` runs by default. The discovery pool is checked weekly: the Monday run adds it
+# (check --sets core,topic_pool,listicles,discovery).
+check_sets: [core, topic_pool, listicles]
+# Devices to check (desktop, mobile). `check` runs every prompt once per device; `select` probes and
+# `probe` use the first. --device overrides this per run.
+devices: [desktop]
+# Default SERP provider per command. select probes only need "is an AI Overview shown?", which
+# SERPHouse answers even when it misses the sources; check (and probe, for spot checks) need the
+# sources: Bright Data since 2026-11-16 (desktop only), with DataForSEO as check's fallback.
+# --provider, then SERP_PROVIDER, override these.
+serp_provider:
+  select: serphouse
+  check: brightdata
+  probe: brightdata
+  curate: brightdata    # probing curated prompts before activation
+  reprobe: brightdata
+  refresh-topics: brightdata
+# Retry pass: a check that fails (after the provider's own retries) is held back and re-checked on
+# its provider at the end of the run, up to this many more requests, before results are written. One
+# still failing then goes to the fallback below. 0 turns the pass off.
+recheck_attempts: 2
+# A check that still fails on its provider after the retry pass is run once on this one instead (the
+# Checks `provider` column says which answered). check --max-cost caps the fallback's DataForSEO spend.
+serp_fallback:
+  check: dataforseo
+# check appends rows to Checks in batches this size as they complete, so a run cut short keeps them
+save_checks_every: 10
+# Most fallback calls in one check run, retries included; --max-cost can lower it further.
+max_fallback_calls: 10
+# Bright Data credit guard. Before a check run on Bright Data: needed = checks x per_prompt (a check plus
+# its retries, on average). If this month's Bright Data calls in the Costs tab (plus runs/cost_log.csv)
+# plus needed would pass monthly_limit, check stops (exit 6) before any call, with no DataForSEO
+# fallback. One call is one credit.
+brightdata_credits:
+  per_prompt: 2    # 19 Nov: 336 calls for 178 checks, before the retry pass
+  monthly_limit: 4500
+# USD per SERP call, for the cost estimate logged at the start of each check run
+cost_per_check_usd:
+  dataforseo: 0.004   # live/advanced + load_async_ai_overview, as charged on 2026-11-09
+# The Acme blog list (title, URL, SEO title) for matching citations and mapping GSC queries: fetched
+# from the public WordPress REST API at the start of every run (read-only GETs, no login). blogs.csv
+# (else the Sheet's Blogs tab) is the fallback when the fetch fails, and keeps the primary keyword and
+# editorial cluster of the blogs it lists. Remove wordpress_api to use only the file.
+blog_source:
+  wordpress_api: https://www.acmehub.example/acme/blog/wp-json/wp/v2
+  timeout_seconds: 20
+# refresh-topic-pool: most new topic prompts (one per blog not in the topic pool yet) added in one run
+topic_pool_new_per_run: 20
+# Prompt layer
+candidates_per_blog: 4
+keep_top: 50
+gsc_match_threshold: 85   # rapidfuzz token_sort_ratio to count as a GSC match
+dedupe_threshold: 90      # candidates at or above this similarity are near-duplicates
+max_per_intent_group: 2   # most prompts kept per intent group (gen ai/genai/generative ai, best/top,
+                          # course/courses, fees/fee/cost/price folded; word order ignored)
+probe_unmatched: true     # spend one SERP call on candidates with no GSC match
+# select builds the discovery pool: LLM drafts for the active, non-frozen clusters, probed, at most this many.
+# Each run replaces the pool (monthly); the old one stays in the Prompts tab as rotated. Discovery is
+# checked weekly and kept out of the headline numbers.
+discovery_size: 50
+# Programme clusters (anchor_terms in programs.yaml) keep their own top prompts, with at most this many of
+# each intent, and at most partner_cap naming the partner ("metro tech quantum computing course fees").
+# Intents without a cap (course, other) fill the rest.
+programme_selection:
+  keep_per_cluster: 13   # 4 clusters x 13, trimmed to discovery_size
+  intent_caps: {fees: 4, best: 4, worth: 3, comparison: 3, audience: 3, salary: 2}
+  partner_cap: 3
+  # every candidate is probed, GSC matches too, so each kept prompt has a confirmed AI Overview; at most
+  # this many probes per cluster, and none for a prompt the intent mix couldn't keep
+  probe_all: true
+  probes_per_cluster: 50
+
+# LLM drafting: options are tried in order. Per call: timeout, then up to max_retries retries on
+# 429/5xx/529 with exponential backoff, then the next model. A model that fails is skipped for the
+# rest of the run. Gemini is the last option. If every option fails, select carries on with GSC
+# candidates only.
+llm:
+  timeout_seconds: 60
+  max_retries: 2
+  backoff_seconds: 2
+  chain:
+    - provider: openrouter
+      # OPENROUTER_MODELS env var (comma-separated) overrides this list
+      models:
+        - nvidia/nemotron-3.5-super-vl:free
+        - google/gemma-4-31b-it:free
+    - provider: gemini
+      enabled: true   # the fallback when every OpenRouter model stalls, so drafting never drops to GSC-only
+gemini_model: gemini-3.8-flash  # GEMINI_MODEL env var overrides this

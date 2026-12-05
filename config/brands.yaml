@@ -1,0 +1,95 @@
+# Brand of a prompt: the first group whose name appears in it wins, checked top to bottom (own first);
+# a prompt naming none of them is non-branded. Matching is case-insensitive on whole words, and the
+# words of a name may be joined by a space, dot, hyphen or nothing ("fde hub" also matches
+# "fde.hub" and "fdehub"). A brand typed into the Prompts tab's `brand override` wins.
+own:
+  - acmepro
+  - acmehub
+  - acme
+partner:
+  - metro tech
+  - mtech
+  - harbor business school
+  - harbor bschool
+competitor:
+  - fde hub
+  - upgrad
+  - great learning
+  - simplilearn
+  - coursera
+  - edx
+  - udemy
+  - udacity
+  - emeritus
+  - talentsprint
+  - intellipaat
+  - edureka
+  - analytics vidhya
+  - imarticus
+  - jigsaw
+  - deeplearning.ai
+  - nptel
+  - iisc
+  - isb
+  - xlri
+  - bits pilani
+  # every other IIT and IIM, by campus (a bare "iit" or "iim" names no institute and stays non-branded)
+  - iit bombay
+  - iit madras
+  - iit kanpur
+  - iit kharagpur
+  - iit roorkee
+  - iit guwahati
+  - iit hyderabad
+  - iit bhu
+  - iit varanasi
+  - iit indore
+  - iit mandi
+  - iit ropar
+  - iit patna
+  - iit gandhinagar
+  - iit jodhpur
+  - iit bhubaneswar
+  - iit tirupati
+  - iit palakkad
+  - iit dharwad
+  - iit jammu
+  - iit goa
+  - iit bhilai
+  - iit dhanbad
+  - iit ism
+  - iitb
+  - iitm
+  - iitk
+  - iitkgp
+  - iitr
+  - iitg
+  - iith
+  - iim ahmedabad
+  - iim bangalore
+  - iim bengaluru
+  - iim calcutta
+  - iim kolkata
+  - iim kozhikode
+  - iim lucknow
+  - iim indore
+  - iim shillong
+  - iim rohtak
+  - iim raipur
+  - iim ranchi
+  - iim kashipur
+  - iim udaipur
+  - iim nagpur
+  - iim visakhapatnam
+  - iim bodh gaya
+  - iim amritsar
+  - iim sambalpur
+  - iim sirmaur
+  - iim jammu
+  - iim mumbai
+  - iima
+  - iimb
+  - iimc
+  - iimk
+  - iiml
+  - iimi

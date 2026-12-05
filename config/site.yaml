@@ -1,0 +1,14 @@
+# The site whose AI Overview citations are tracked. Everything brand-specific lives here, so the
+# tracker runs for any site: point these at your own domains (SITE_CONFIG=path overrides this file).
+#
+# blog_prefix: a cited URL starting with this (scheme and www. dropped) is one of "our" blog posts
+blog_prefix: acmehub.example/acme/blog/
+# blog_name: how titles name the blog in a trailing suffix ("... - Acme Blog")
+blog_name: Acme
+# brand_sites: the other domains that count as "our" pages (brand cited, not blog cited), with the
+# label Google shows for a link whose URL is hidden. The blog's own domain must be listed.
+brand_sites:
+  - label: AcmeHub
+    domain: acmehub.example
+  - label: AcmePro
+    domain: acmepro.example

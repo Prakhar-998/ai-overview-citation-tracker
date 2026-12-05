@@ -1,0 +1,240 @@
+prompt,expected_stage,rule
+5s meaning,TOFU,T1 definition / how-to / concept marker
+abc analysis in inventory management,TOFU,T9 default: topic query
+advanced certification in ai product management and leadership,BOFU,B8 bare edu noun on a programme topic
+agentic ai course fees,BOFU,B5 fees/cost/price of a programme
+agentic ai vs generative ai,TOFU,T3 tech-concept comparison
+agentic operations meaning,TOFU,T1 definition / how-to / concept marker
+ai agent framework crewai langgraph autogen marketing,TOFU,"T2 tools, frameworks, books, platforms"
+ai agents for sops,TOFU,T9 default: topic query
+ai black belt certification,BOFU,B8 bare edu noun on a programme topic
+ai digital marketing course,BOFU,B8 bare edu noun on a programme topic
+ai digital marketing course fees,BOFU,B5 fees/cost/price of a programme
+ai for operations managers course,BOFU,B8 bare edu noun on a programme topic
+ai in inventory management,TOFU,T9 default: topic query
+ai in programmatic advertising,TOFU,T9 default: topic query
+ai in supply chain course fees,BOFU,B5 fees/cost/price of a programme
+ai marketing certification,BOFU,B8 bare edu noun on a programme topic
+ai marketing course for working professionals,BOFU,B6 edu noun + selection modifier
+ai marketing course in india,BOFU,B6 edu noun + selection modifier
+ai marketing jobs salary in india,MOFU,M1 career/job/salary word
+ai product management course,BOFU,B8 bare edu noun on a programme topic
+ai product management course fees,BOFU,B5 fees/cost/price of a programme
+ai product manager certification,BOFU,B8 bare edu noun on a programme topic
+ai product manager course in india,BOFU,B6 edu noun + selection modifier
+ai supply chain course,BOFU,B8 bare edu noun on a programme topic
+best agentic ai course in india,BOFU,B6 edu noun + selection modifier
+best agentic ai framework,TOFU,"T2 tools, frameworks, books, platforms"
+best ai certifications for product managers,BOFU,B6 edu noun + selection modifier
+best ai coding tools for engineers,TOFU,"T2 tools, frameworks, books, platforms"
+best ai course for operations managers,BOFU,B6 edu noun + selection modifier
+best ai digital marketing course for students in india,BOFU,B6 edu noun + selection modifier
+best ai digital marketing courses,BOFU,B6 edu noun + selection modifier
+best ai marketing courses,BOFU,B6 edu noun + selection modifier
+best ai marketing tools,TOFU,"T2 tools, frameworks, books, platforms"
+best ai product management certification,BOFU,B6 edu noun + selection modifier
+best ai product management courses in india,BOFU,B6 edu noun + selection modifier
+best ai product manager course,BOFU,B6 edu noun + selection modifier
+best digital marketing course with ai,BOFU,B6 edu noun + selection modifier
+best digital transformation courses in india,BOFU,B6 edu noun + selection modifier
+best fde course,BOFU,B6 edu noun + selection modifier
+best fde course in india,BOFU,B6 edu noun + selection modifier
+best forward deployed engineer training in india,BOFU,B6 edu noun + selection modifier
+best gen ai,BOFU,B9 short head term 'best/top <programme topic>'
+best gen ai certification courses,BOFU,B6 edu noun + selection modifier
+best gen ai course,BOFU,B6 edu noun + selection modifier
+best gen ai courses in india,BOFU,B6 edu noun + selection modifier
+best gen ai courses online,BOFU,B6 edu noun + selection modifier
+best gen ai training,BOFU,B6 edu noun + selection modifier
+best genai certification,BOFU,B6 edu noun + selection modifier
+best genai course online,BOFU,B6 edu noun + selection modifier
+best genai courses,BOFU,B6 edu noun + selection modifier
+best generative ai,BOFU,B9 short head term 'best/top <programme topic>'
+best generative ai course in india,BOFU,B6 edu noun + selection modifier
+best generative ai course in india for working professionals,BOFU,B6 edu noun + selection modifier
+best generative ai course online,BOFU,B6 edu noun + selection modifier
+best generative ai courses,BOFU,B6 edu noun + selection modifier
+best generative ai courses in india,BOFU,B6 edu noun + selection modifier
+best generative ai training,BOFU,B6 edu noun + selection modifier
+best iim digital marketing course,BOFU,B3 provider + edu/buy word
+best iit generative ai course,BOFU,B3 provider + edu/buy word
+best iit generative ai course in india,BOFU,B3 provider + edu/buy word
+best online supply chain management courses,BOFU,B6 edu noun + selection modifier
+best operations management course in india,BOFU,B6 edu noun + selection modifier
+best quantum cloud computing platforms,TOFU,"T2 tools, frameworks, books, platforms"
+best quantum computing books,TOFU,"T2 tools, frameworks, books, platforms"
+best quantum computing certification,BOFU,B6 edu noun + selection modifier
+best quantum computing course,BOFU,B6 edu noun + selection modifier
+best quantum computing course in india,BOFU,B6 edu noun + selection modifier
+best quantum computing course online for software engineers,BOFU,B6 edu noun + selection modifier
+best quantum computing courses in india,BOFU,B6 edu noun + selection modifier
+best quantum computing courses online,BOFU,B6 edu noun + selection modifier
+best quantum simulator for beginners,TOFU,"T2 tools, frameworks, books, platforms"
+best quantum simulator for research projects,TOFU,"T2 tools, frameworks, books, platforms"
+best supply chain management course online in india,BOFU,B6 edu noun + selection modifier
+best supply chain management courses,BOFU,B6 edu noun + selection modifier
+best supply chain online courses,BOFU,B6 edu noun + selection modifier
+companies hiring forward deployed engineers in india,MOFU,M1 career/job/salary word
+databricks fde salary india,MOFU,M1 career/job/salary word
+digital marketing vs ai marketing,MOFU,M2 role-or-field vs role-or-field
+do you need a degree to become a forward deployed engineer,MOFU,M1 career/job/salary word
+fde hub cost,BOFU,B3 provider + edu/buy word
+fde hub course fees,BOFU,B3 provider + edu/buy word
+fde hub fees,BOFU,B3 provider + edu/buy word
+fde hub price,BOFU,B3 provider + edu/buy word
+fde hub reviews,BOFU,B3 provider + edu/buy word
+fde course fees,BOFU,B5 fees/cost/price of a programme
+fde engineer course fee,BOFU,B5 fees/cost/price of a programme
+fde engineer skills required,MOFU,M1 career/job/salary word
+fde roles and responsibilities,MOFU,M1 career/job/salary word
+fde vs devops,MOFU,M2 role-or-field vs role-or-field
+fde.hub fees,BOFU,B3 provider + edu/buy word
+forward deployed engineer certification,BOFU,B8 bare edu noun on a programme topic
+forward deployed engineer certification in india,BOFU,B6 edu noun + selection modifier
+forward deployed engineer course for working professionals,BOFU,B6 edu noun + selection modifier
+forward deployed engineer course with placement,BOFU,B5 fees/cost/price of a programme
+forward deployed engineer job description,MOFU,M1 career/job/salary word
+forward deployed engineer learning path,MOFU,M1 career/job/salary word
+forward deployed engineer qualifications,MOFU,M1 career/job/salary word
+forward deployed engineer roles and responsibilities,MOFU,M1 career/job/salary word
+forward deployed engineer salary in india,MOFU,M1 career/job/salary word
+forward deployed engineer skills,MOFU,M1 career/job/salary word
+forward deployed engineer vs devops engineer,MOFU,M2 role-or-field vs role-or-field
+forward deployed engineer vs software engineer,MOFU,M2 role-or-field vs role-or-field
+free ai tools for marketing,TOFU,"T2 tools, frameworks, books, platforms"
+free quantum computing courses with certificates,BOFU,B8 bare edu noun on a programme topic
+gen ai certification cost in india,BOFU,B5 fees/cost/price of a programme
+gen ai course cost,BOFU,B5 fees/cost/price of a programme
+gen ai course fees,BOFU,B5 fees/cost/price of a programme
+gen ai course fees in india,BOFU,B5 fees/cost/price of a programme
+gen ai projects to build for beginners,TOFU,T9 default: topic query
+genai project ideas,TOFU,T9 default: topic query
+generative ai course fees,BOFU,B5 fees/cost/price of a programme
+generative ai course fees for beginners,BOFU,B5 fees/cost/price of a programme
+generative ai course fees in india,BOFU,B5 fees/cost/price of a programme
+generative ai course for beginners,BOFU,B6 edu noun + selection modifier
+generative ai engineer roadmap,MOFU,M1 career/job/salary word
+generative ai interview questions,MOFU,M1 career/job/salary word
+generative ai project ideas for resume,MOFU,M1 career/job/salary word
+generative ai vs machine learning,TOFU,T3 tech-concept comparison
+grover's algorithm circuit diagram,TOFU,T1 definition / how-to / concept marker
+help me evaluate the best online learning paths for forward deployed engineering,BOFU,B6 edu noun + selection modifier
+how can i find top-rated quantum cloud platforms for developers,TOFU,"T2 tools, frameworks, books, platforms"
+how is ai changing the operations manager role,MOFU,M5 how AI changes a role
+how to become a forward deployed engineer,MOFU,M1 career/job/salary word
+how to become a performance marketer,MOFU,M1 career/job/salary word
+how to become a quantum computing engineer in india,MOFU,M1 career/job/salary word
+how to become an ai product manager,MOFU,M1 career/job/salary word
+how to become an operations manager in india,MOFU,M1 career/job/salary word
+how to become fde engineer,MOFU,M1 career/job/salary word
+hub operations,TOFU,T9 default: topic query
+ice framework,TOFU,"T2 tools, frameworks, books, platforms"
+iim kozhikode ai product management,BOFU,B4 provider + topic (e.g. 'iim kozhikode ai product management')
+harbor business school operations management course,BOFU,B3 provider + edu/buy word
+harbor business school supply chain management,BOFU,B4 provider + topic (e.g. 'iim kozhikode ai product management')
+harbor business school supply chain management course fees,BOFU,B3 provider + edu/buy word
+iit bombay agentic ai course fees,BOFU,B3 provider + edu/buy word
+iit bombay generative ai course fees,BOFU,B3 provider + edu/buy word
+metro tech ai product management course,BOFU,B3 provider + edu/buy word
+metro tech certification in quantum computing,BOFU,B3 provider + edu/buy word
+metro tech forward deployed engineering course,BOFU,B3 provider + edu/buy word
+metro tech generative ai course fees,BOFU,B3 provider + edu/buy word
+metro tech product management programmes compared,BOFU,B2 programmes compared
+metro tech quantum computing course,BOFU,B3 provider + edu/buy word
+metro tech quantum computing course fees,BOFU,B3 provider + edu/buy word
+metro tech quantum computing course review,BOFU,B3 provider + edu/buy word
+iit madras quantum computing course 2026,BOFU,B3 provider + edu/buy word
+iit roorkee forward deployed engineer course,BOFU,B3 provider + edu/buy word
+is a quantum computing course worth it,BOFU,B6 edu noun + selection modifier
+is a supply chain management certification worth it,BOFU,B6 edu noun + selection modifier
+is agentic ai worth it,MOFU,M3 'is X worth it / a good career' (not a course)
+is an ai marketing course worth it,BOFU,B6 edu noun + selection modifier
+is an ai product management certification worth it,BOFU,B6 edu noun + selection modifier
+is forward deployed engineering a good career,MOFU,M1 career/job/salary word
+is gen ai certification worth it,BOFU,B6 edu noun + selection modifier
+is mba in operations management worth it,BOFU,B6 edu noun + selection modifier
+is performance marketing a good career,MOFU,M1 career/job/salary word
+is qiskit free,TOFU,T9 default: topic query
+is quantum computing a good career in india,MOFU,M1 career/job/salary word
+langchain vs langgraph,TOFU,T3 tech-concept comparison
+langgraph vs crewai vs autogen,TOFU,T3 tech-concept comparison
+logistics vs supply chain management,MOFU,M2 role-or-field vs role-or-field
+lora tutorial llm,TOFU,T1 definition / how-to / concept marker
+market mix modelling interview questions,MOFU,M1 career/job/salary word
+marketing mix modeling machine learning,TOFU,T9 default: topic query
+online supply chain management programs,BOFU,B6 edu noun + selection modifier
+operational bottleneck prediction,TOFU,T9 default: topic query
+operations and supply chain management online course,BOFU,B6 edu noun + selection modifier
+operations management course,BOFU,B8 bare edu noun on a programme topic
+operations management course fees,BOFU,B5 fees/cost/price of a programme
+operations management course for working professionals,BOFU,B6 edu noun + selection modifier
+operations management vs supply chain management,MOFU,M2 role-or-field vs role-or-field
+palantir fde,MOFU,M6 company + role (e.g. 'palantir fde')
+pauli gates,TOFU,T9 default: topic query
+pennylane,TOFU,T9 default: topic query
+pennylane quantum machine learning,TOFU,T9 default: topic query
+performance marketing salary for freshers,MOFU,M1 career/job/salary word
+performance marketing salary in india,MOFU,M1 career/job/salary word
+performance marketing vs digital marketing,MOFU,M2 role-or-field vs role-or-field
+perplexity means,TOFU,T1 definition / how-to / concept marker
+phase gate quantum,TOFU,T1 definition / how-to / concept marker
+procurement salary for fresher,MOFU,M1 career/job/salary word
+programmatic bidding,TOFU,T9 default: topic query
+programmatic decisioning,TOFU,T9 default: topic query
+programming q,TOFU,T9 default: topic query
+q# programming language,TOFU,T9 default: topic query
+qiskit tutorial,TOFU,T1 definition / how-to / concept marker
+qiskit vs cirq,TOFU,T3 tech-concept comparison
+quantum computing books 2025,TOFU,"T2 tools, frameworks, books, platforms"
+quantum computing certification,BOFU,B8 bare edu noun on a programme topic
+quantum computing course fees,BOFU,B5 fees/cost/price of a programme
+quantum computing course fees in india,BOFU,B5 fees/cost/price of a programme
+quantum computing course for beginners,BOFU,B6 edu noun + selection modifier
+quantum computing course for working professionals,BOFU,B6 edu noun + selection modifier
+quantum computing courses in india,BOFU,B6 edu noun + selection modifier
+quantum computing roadmap for beginners,MOFU,M1 career/job/salary word
+quantum computing salary,MOFU,M1 career/job/salary word
+quantum computing salary in india,MOFU,M1 career/job/salary word
+quantum computing vs classical computing,TOFU,T3 tech-concept comparison
+quantum decoherence,TOFU,T9 default: topic query
+quantum error,TOFU,T9 default: topic query
+quantum fourier transform,TOFU,T9 default: topic query
+quantum machine learning engineer salary,MOFU,M1 career/job/salary word
+quantum software engineer salary in india,MOFU,M1 career/job/salary word
+quantum walk,TOFU,T9 default: topic query
+qubit vs bit,TOFU,T3 tech-concept comparison
+rag vs fine tuning,TOFU,T3 tech-concept comparison
+acmepro vs fde hub for forward deployed engineering,BOFU,B1 provider vs provider
+servicenow forward deployed engineer,MOFU,M6 company + role (e.g. 'palantir fde')
+sft vs lora,TOFU,T3 tech-concept comparison
+slm vs llm,TOFU,T3 tech-concept comparison
+sop format,TOFU,T1 definition / how-to / concept marker
+sop ready,TOFU,T9 default: topic query
+superposition in quantum computing,TOFU,T9 default: topic query
+supply chain course for working professionals,BOFU,B6 edu noun + selection modifier
+supply chain management course fees in india,BOFU,B5 fees/cost/price of a programme
+supply chain management course in india,BOFU,B6 edu noun + selection modifier
+supply chain manager salary in india,MOFU,M1 career/job/salary word
+surface code,TOFU,T9 default: topic query
+takt time vs cycle time,TOFU,T3 tech-concept comparison
+tell me the best fde course in india,BOFU,B6 edu noun + selection modifier
+tell me the best fde program in india,BOFU,B6 edu noun + selection modifier
+tell me the best forward deployed engineering course in india,BOFU,B6 edu noun + selection modifier
+tensor product in quantum computing,TOFU,T9 default: topic query
+toffoli gate,TOFU,T1 definition / how-to / concept marker
+toolformer,TOFU,T9 default: topic query
+top agentic ai frameworks,TOFU,"T2 tools, frameworks, books, platforms"
+top fde course in india,BOFU,B6 edu noun + selection modifier
+top gen ai courses,BOFU,B6 edu noun + selection modifier
+top genai courses,BOFU,B6 edu noun + selection modifier
+top generative ai courses,BOFU,B6 edu noun + selection modifier
+top quantum computing companies in india,MOFU,M1 career/job/salary word
+tpm examples,TOFU,T1 definition / how-to / concept marker
+transformer attention mechanism,TOFU,T1 definition / how-to / concept marker
+types of digital marketing,TOFU,T1 definition / how-to / concept marker
+what curated genai engineer network skips agency chains,TOFU,T9 default: topic query
+what is a forward deployed engineer,TOFU,T1 definition / how-to / concept marker
+what is quantum programming,TOFU,T1 definition / how-to / concept marker
+what is quantum scripting,TOFU,T1 definition / how-to / concept marker
+what is the main goal of knowledge distillation,TOFU,T1 definition / how-to / concept marker
+which metro tech quantum computing course should i choose,BOFU,B3 provider + edu/buy word

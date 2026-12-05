@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme AI Overview Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fafbfc; --paper:#ffffff; --ink:#111318; --ink2:#3d4450; --ink3:#5a6472; --mute:#8a929e;
+  --line:#e6e8ec; --line2:#f0f1f4;
+  --brand:#e8501a; --brand-ink:#a33a0c; --cream:#fff3ee; --cream-line:#fbd9c9;
+  --track:#eceef1; --dim:#c9ced6; --plate:#ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111318; --paper:#181b21; --ink:#f1f2f4; --ink2:#c8ccd3; --ink3:#9aa2ae; --mute:#737b87;
+    --line:#2a2e36; --line2:#21252c;
+    --brand:#ff6a33; --brand-ink:#ffb08a; --cream:#24170f; --cream-line:#4a2a18;
+    --track:#262a31; --dim:#3a3f48; --plate:#ffffff;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111318; --paper:#181b21; --ink:#f1f2f4; --ink2:#c8ccd3; --ink3:#9aa2ae; --mute:#737b87;
+  --line:#2a2e36; --line2:#21252c;
+  --brand:#ff6a33; --brand-ink:#ffb08a; --cream:#24170f; --cream-line:#4a2a18;
+  --track:#262a31; --dim:#3a3f48; --plate:#ffffff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.top{background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px}
+.brand .plate{background:var(--plate);border-radius:6px;padding:4px 6px;display:flex}
+.brand img{height:30px;width:auto;display:block}
+.wordmark{font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1;display:flex;flex-direction:column}
+.wordmark b{color:var(--brand)}
+.wordmark small{font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-top:3px}
+.brand .divider{width:1px;height:24px;background:var(--line)}
+.brand .name{font-weight:700;font-size:14px}
+.brand .name small{display:block;font-weight:500;color:var(--ink3);font-size:12px}
+nav.tabs{display:flex;gap:22px}
+nav.tabs button{border:0;background:none;font:inherit;font-weight:600;color:var(--ink2);padding:20px 0 18px;border-bottom:2px solid transparent;cursor:pointer;font-size:13.5px}
+nav.tabs button[aria-pressed="true"]{color:var(--brand);border-bottom-color:var(--brand)}
+nav.tabs button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.hero{background:var(--cream);border-bottom:1px solid var(--cream-line)}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;padding-top:40px;padding-bottom:40px;align-items:end}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-ink)}
+.hero h1{font-size:40px;line-height:1.12;margin:12px 0;font-weight:800;letter-spacing:-.025em}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero p{margin:0;color:var(--ink2);font-size:15px;max-width:52ch}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-left:1px solid var(--cream-line)}
+.stat{padding:4px 0 4px 22px}
+.stat+.stat{border-left:1px solid var(--cream-line)}
+.stat .v{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.stat .l{font-size:12.5px;font-weight:600;color:var(--ink2);margin-top:6px}
+.stat .n{font-size:12px;color:var(--ink3);margin-top:2px}
+section{margin-top:36px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:4px}
+.sh h2{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em}
+.sh .d{color:var(--ink3);font-size:13px}
+.spot{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:6px}
+.sp{padding:20px 22px 22px;cursor:pointer}
+.sp+.sp{border-left:1px solid var(--line)}
+.sp:hover{background:var(--line2)}
+.sp:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.sp .rank{font-size:12px;font-weight:700;color:var(--brand);letter-spacing:.06em}
+.sp .q{font-size:16px;font-weight:700;margin:6px 0 14px;line-height:1.35;min-height:2.7em}
+.sp .big{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.sp .big span{font-size:14px;font-weight:600;color:var(--ink3);letter-spacing:0;margin-left:6px}
+.sp .pg{margin-top:10px;font-size:13px;color:var(--ink3)}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+.two.eq{grid-template-columns:1fr 1fr}
+.legend{display:flex;gap:16px;font-size:12.5px;color:var(--ink2);flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:7px;vertical-align:3px}
+svg text{fill:var(--mute);font-family:Manrope,sans-serif;font-size:11px}
+.prog{width:100%;border-collapse:collapse;margin-top:6px}
+.prog td{padding:12px 0;border-bottom:1px solid var(--line2);vertical-align:middle}
+.prog tr{cursor:pointer}
+.prog tr:hover td{background:var(--line2)}
+.prog tr[aria-pressed="true"] td{background:var(--cream)}
+.prog .nm{font-weight:700;padding-left:4px}
+.prog .nm small{display:block;font-weight:500;color:var(--ink3);font-size:12px}
+.prog .bc{width:42%;padding:0 14px}
+.track{height:6px;background:var(--track);border-radius:3px;overflow:hidden}
+.track span{display:block;height:100%;background:var(--brand);border-radius:3px}
+.prog .rt{text-align:right;font-weight:800;font-size:15px;padding-right:4px;width:64px}
+.tw{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse}
+.t th{font-size:11.5px;font-weight:700;color:var(--ink3);text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.t td{padding:13px 10px;border-bottom:1px solid var(--line2);vertical-align:middle}
+.t tbody tr{cursor:pointer}
+.t tbody tr:hover td{background:var(--paper)}
+.t .r{text-align:right}
+.t .q{font-weight:600}
+.prg{font-size:12.5px;color:var(--ink3);font-weight:600;white-space:nowrap}
+.fq{display:flex;gap:10px;align-items:center;justify-content:flex-end;font-weight:700}
+.fq .track{width:60px}
+.dots{display:flex;gap:4px;flex-wrap:wrap;max-width:200px}
+.dots b{width:9px;height:9px;border-radius:50%;background:var(--dim)}
+.dots b.c{background:var(--brand)}
+.dots b.f{background:transparent;box-shadow:inset 0 0 0 1.5px var(--dim)}
+.lnk{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid var(--brand)}
+.lnk:hover{color:var(--brand)}
+.sm{font-size:12px;color:var(--ink3)}
+.tools{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.key b{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:-1px;margin:0 4px 0 10px}
+input[type=search]{font:inherit;font-size:13px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);min-width:220px}
+input[type=search]:focus{outline:2px solid var(--brand);outline-offset:-1px}
+.pl{display:grid;grid-template-columns:28px 1fr auto;gap:2px 10px;padding:13px 0;border-bottom:1px solid var(--line2);align-items:baseline}
+.pl .i{font-weight:800;color:var(--brand)}
+.pl .c{font-weight:800}
+.pl .lnk{justify-self:start}
+.pl .s{grid-column:2/-1;font-size:12.5px;color:var(--ink3)}
+.cb{display:grid;grid-template-columns:minmax(0,160px) 1fr 40px;gap:12px;align-items:center;padding:8px 0;font-size:13px}
+.cb .track span{background:var(--ink3)}
+.cb .dn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.cb .ct{text-align:right;color:var(--ink3);font-weight:600}
+.empty{color:var(--ink3);padding:22px 0;text-align:center}
+footer{margin:48px 0 0;border-top:1px solid var(--line);padding:20px 0 40px;color:var(--ink3);font-size:12.5px;max-width:90ch}
+.scrim{position:fixed;inset:0;background:rgba(17,19,24,.4);opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(560px,100%);background:var(--paper);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .25s ease;overflow-y:auto;z-index:5}
+.drawer.on{transform:none}
+.dh{background:var(--cream);border-bottom:1px solid var(--cream-line);padding:24px 26px 22px;position:relative}
+.dh .x{position:absolute;top:16px;right:16px;border:1px solid var(--cream-line);background:var(--paper);color:var(--ink);width:32px;height:32px;border-radius:6px;cursor:pointer;font:inherit;font-size:15px}
+.dh h3{font-size:21px;line-height:1.3;margin:8px 40px 16px 0;font-weight:800;letter-spacing:-.01em}
+.dh .row{display:flex;gap:28px}
+.dh .row .v{font-size:24px;font-weight:800}
+.dh .row .l{font-size:12px;color:var(--ink2);font-weight:600}
+.db{padding:8px 26px 40px}
+.hr{display:grid;grid-template-columns:16px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line2)}
+.hr .dot{width:10px;height:10px;border-radius:50%;background:var(--dim);margin-top:5px}
+.hr .dot.c{background:var(--brand)}
+.hr .dot.f{background:transparent;box-shadow:inset 0 0 0 1.5px var(--dim)}
+.hr .w{font-size:12.5px;color:var(--ink3);font-weight:600}
+.hr .t1{font-weight:600;margin-top:2px}
+.hr .src{font-size:12px;color:var(--ink3);margin-top:4px}
+.fbar{background:var(--paper);border-bottom:1px solid var(--line)}
+.fbar .wrap{display:flex;align-items:center;gap:12px;min-height:46px;flex-wrap:wrap}
+.fbar .seg+.fl{margin-left:12px}
+.fbar .fl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:none;font:inherit;font-size:12.5px;font-weight:700;color:var(--ink2);padding:6px 14px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--cream);color:var(--brand-ink)}
+.seg button:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.stg{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--ink3);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:8px;vertical-align:1px;white-space:nowrap}
+.dh .stg{background:var(--paper);border-color:var(--cream-line);color:var(--brand-ink);margin-left:8px}
+.more{border:0;background:none;font:inherit;font-size:12.5px;font-weight:700;color:var(--brand-ink);padding:10px 4px;cursor:pointer}
+.more:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.prog tr.sub td{cursor:default;background:none}
+.prog tr.sub .nm{padding-left:18px;font-weight:600}
+.prog tr.sub .track span{background:var(--ink3)}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;color:var(--brand-ink);background:var(--cream);border:1px solid var(--cream-line);border-radius:4px;padding:0 6px;margin-left:6px}
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr;gap:28px}
+  .stats{border-left:0;border-top:1px solid var(--cream-line);padding-top:20px}
+  .stat:first-child{padding-left:0}
+  .two,.two.eq{grid-template-columns:1fr}
+  .spot{grid-template-columns:1fr}.sp+.sp{border-left:0;border-top:1px solid var(--line)}
+}
+@media (max-width:600px){
+  .wrap{padding:0 16px}
+  .hero h1{font-size:29px}
+  .stat .v{font-size:24px}.stat{padding-left:12px}
+  nav.tabs{gap:16px;width:100%}
+  nav.tabs button{padding:12px 0 10px}
+  .brand .divider,.brand .name small{display:none}
+  .hs{display:none}
+  input[type=search]{min-width:0;width:100%}
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <div class="brand">
+    <span class="plate" id="logoPlate"><img src="acme-logo.png" alt="Acme by AcmeHub" onerror="this.parentNode.outerHTML='<span class=&quot;wordmark&quot;><span><b>V</b>arsity</span><small>by AcmeHub</small></span>'"></span>
+    <span class="divider"></span>
+    <span class="name">AI Overview Citation Report<small id="updated"></small></span>
+  </div>
+  <nav class="tabs" aria-label="Prompt set">
+    <button data-v="core" aria-pressed="true">Programme searches</button>
+    <button data-v="topic pool" aria-pressed="false">Blog topics</button>
+    <button data-v="listicles" aria-pressed="false">Listicles</button>
+    <button data-v="all" aria-pressed="false">Everything</button>
+  </nav>
+</div></div>
+<div class="fbar"><div class="wrap">
+  <span class="fl" id="funnelLabel">Funnel stage</span>
+  <div class="seg" id="funnel" role="group" aria-labelledby="funnelLabel">
+    <button data-f="" aria-pressed="true">All</button>
+    <button data-f="BOFU" aria-pressed="false" title="Choosing a programme">BOFU</button>
+    <button data-f="MOFU" aria-pressed="false" title="Weighing a career">MOFU</button>
+    <button data-f="TOFU" aria-pressed="false" title="Learning a topic">TOFU</button>
+  </div>
+  <span class="fl" id="brandLabel">Brand</span>
+  <div class="seg" id="brand" role="group" aria-labelledby="brandLabel">
+    <button data-b="" aria-pressed="true">All</button>
+    <button data-b="branded" aria-pressed="false" title="Names AcmePro or AcmeHub, a partner (Metro Tech, Harbor Business School) or a competitor">Branded</button>
+    <button data-b="non-branded" aria-pressed="false" title="Names no institute or course provider">Non-branded</button>
+  </div>
+</div></div>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <div class="kicker" id="heroKicker">Google AI Overviews · India</div>
+    <h1 id="heroH"></h1>
+    <p id="heroP"></p>
+  </div>
+  <div class="stats" id="stats"></div>
+</div></div>
+
+<main class="wrap">
+  <section>
+    <div class="sh"><h2>Strongest wins</h2><span class="d">Prompts where Google cites us most consistently</span></div>
+    <div class="spot" id="spot"></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Citation rate over time</h2>
+      <div class="legend"><span><i style="background:var(--brand)"></i>Acme + AcmeHub</span><span><i style="background:var(--ink3)"></i>Acme blog</span></div></div>
+    <div id="trend" style="margin-top:14px"></div>
+  </section>
+
+  <section class="two eq">
+    <div>
+      <div class="sh"><h2>By programme</h2><span class="d">Select to filter</span></div>
+      <table class="prog"><tbody id="prog"></tbody></table>
+    </div>
+    <div>
+      <div class="sh"><h2>By funnel stage</h2><span class="d">Select to filter</span></div>
+      <table class="prog"><tbody id="stage"></tbody></table>
+      <div class="sh" style="margin-top:28px"><h2>Branded vs non-branded</h2><span class="d">Select to filter</span></div>
+      <table class="prog"><tbody id="brandP"></tbody></table>
+      <button class="more" id="brandMore" aria-expanded="false" aria-controls="brandP">Show breakdown</button>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Every prompt we're cited for</h2>
+      <div class="tools"><span class="sm key"><b style="background:var(--brand)"></b>cited<b style="background:var(--dim)"></b>not cited</span><input type="search" id="q" placeholder="Search prompts" aria-label="Search prompts"></div></div>
+    <div class="tw"><table class="t">
+      <thead><tr><th>Prompt</th><th class="hs">Programme</th><th class="r">Runs cited</th><th class="hs">Each run</th><th>Our page in the Overview</th><th class="r hs">Best position</th></tr></thead>
+      <tbody id="wins"></tbody>
+    </table></div>
+  </section>
+
+  <section class="two">
+    <div>
+      <div class="sh"><h2>Pages Google cites</h2><span class="d">Times cited</span></div>
+      <div id="pages"></div>
+    </div>
+    <div>
+      <div class="sh"><h2>Other sources in these Overviews</h2><span class="d">Where we weren't cited</span></div>
+      <div id="comp" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Opportunities</h2><span class="d" id="gapD"></span></div>
+    <div class="tw"><table class="t">
+      <thead><tr><th>Prompt</th><th class="hs">Programme</th><th class="r">Overviews seen</th><th>Sources Google uses today</th></tr></thead>
+      <tbody id="gaps"></tbody>
+    </table></div>
+  </section>
+
+  <footer>Only verified citations are counted: a page counts when the AI Overview links its exact URL or its exact title. Checks run on Google India, English, desktop. A run whose check failed is left out of every rate.</footer>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-label="Prompt history"></aside>
+
+<script>
+window.__DATA__ = /*DATA*/null;
+</script>
+<script>
+(async function(){
+const LABEL={fde:"Forward Deployed Engineering",genai:"Generative AI",aiops:"AI-Powered Operations",quantum:"Quantum Computing",aimarketing:"AI Marketing",aipm:"AI Product Management"};
+const SHORT={fde:"FDE",genai:"GenAI",aiops:"AI Ops",quantum:"Quantum",aimarketing:"AI Marketing",aipm:"AI PM"};
+const lab=c=>LABEL[c]||c, sh=c=>SHORT[c]||c;
+let rows=window.__DATA__;
+if(!rows){try{rows=await (await fetch('/api/data',{cache:'no-store'})).json();}catch(e){rows=[];}}
+const n=x=>{const v=parseFloat(x);return isNaN(v)?0:v};
+rows=rows.filter(r=>String(r["active prompt"])==="1");
+rows.forEach(r=>{r._ans=n(r["answered"]);r._aio=n(r["aio with sources"]);r._vib=n(r["acme or hub cited"]);r._blog=n(r["blog cited"]);r._pos=n(r["our position"])||null;r._failed=r["check status"]==="failed";r.brand=r.brand||"non-branded";});
+const runs=[...new Set(rows.map(r=>r.run))].sort();
+if(!runs.length){document.getElementById("heroH").textContent="No data yet";document.getElementById("heroP").textContent="Connect /api/data, or wait for the first tracker run.";return;}
+const state={set:"core",cluster:null,q:"",funnel:"",brand:"",breakdown:false};
+// the filter has two groups; the data keeps the four-way brand, shown in the panel's breakdown
+const BRAND={branded:"Branded","non-branded":"Non-branded",own:"Own (AcmePro, AcmeHub)",partner:"Partner (Metro Tech, Harbor Business School)",competitor:"Competitor"};
+const inBrand=(r,b)=>!b||(b==="branded"?r.brand!=="non-branded":r.brand===b);
+const STAGES=["BOFU","MOFU","TOFU"],STAGE={BOFU:"Choosing a programme",MOFU:"Weighing a career",TOFU:"Learning a topic"};
+const stg=f=>f?`<span class="stg" title="${esc(STAGE[f]||f)}">${esc(f)}</span>`:"";
+const pct=(a,b)=>b?100*a/b:0;
+const fp=v=>(v>=10||v===0?v.toFixed(0):v.toFixed(1))+"%";
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const slug=u=>{if(!u)return"";const p=u.replace(/\/$/,"").split("/");return p[p.length-1]};
+const UP={ai:"AI",mba:"MBA",iit:"IIT",iim:"IIM",fde:"FDE",genai:"GenAI",pm:"PM",rag:"RAG",llm:"LLM",llms:"LLMs",ml:"ML",india:"India",palantir:"Palantir",delhi:"Delhi"};
+const pretty=u=>slug(u).split("-").map((w,i)=>UP[w]||(i?w:w.charAt(0).toUpperCase()+w.slice(1))).join(" ");
+const fd=d=>{const x=new Date(String(d).replace(" ","T"));return isNaN(x)?d:x.toLocaleDateString("en-IN",{day:"numeric",month:"short"})};
+const sum=(a,k)=>a.reduce((s,r)=>s+r[k],0);
+const inSet=()=>rows.filter(r=>state.set==="all"||r["set group"]===state.set);
+const scoped=()=>inSet().filter(r=>(!state.funnel||r.funnel===state.funnel)&&inBrand(r,state.brand));
+const filtered=()=>scoped().filter(r=>!state.cluster||r.cluster===state.cluster);
+function byP(rs){const m=new Map();rs.forEach(r=>{const k=r["prompt key"];if(!m.has(k))m.set(k,[]);m.get(k).push(r)});return m}
+function pages(v){const m=new Map();v.forEach(r=>{if(r._vib&&r["our cited page"])m.set(r["our cited page"],(m.get(r["our cited page"])||0)+1)});return[...m.entries()].sort((a,b)=>b[1]-a[1])}
+function promptStats(P){return[...P.entries()].map(([k,v])=>{v.sort((a,b)=>a.run<b.run?-1:1);const pos=v.filter(r=>r._vib&&r._pos).map(r=>r._pos);return{k,v,c:sum(v,"_vib"),a:sum(v,"_ans"),pc:pages(v),best:pos.length?Math.min(...pos):null,cl:v[0].cluster,fn:v[0].funnel||"",prompt:v[0].prompt}})}
+const doms=r=>(r["competitors cited"]||"").split(",").map(s=>s.trim()).filter(Boolean);
+
+function render(){
+  const R=filtered(),P=byP(R),S=promptStats(P);
+  const aio=sum(R,"_aio"),vib=sum(R,"_vib"),blog=sum(R,"_blog");
+  const W=S.filter(o=>o.c>0);
+  const last=runs[runs.length-1];
+  document.getElementById("updated").textContent=`Updated ${fd(last)}, ${last.slice(11)} IST · ${runs.length} runs since ${fd(runs[0])}`;
+  const noun=state.set==="topic pool"?"blog-topic searches":state.set==="listicles"?"listicle searches":state.set==="core"?"programme searches":"tracked searches";
+  document.getElementById("heroKicker").textContent=[state.cluster&&lab(state.cluster),state.funnel,state.brand&&BRAND[state.brand],"Google AI Overviews · India"].filter(Boolean).join(" · ");
+  document.getElementById("heroH").innerHTML=`Google's AI Overview cites Acme for <em>${W.length}</em> of ${S.length} ${noun}`;
+  const topPage=pages(R)[0],firsts=W.filter(o=>o.best===1).length;
+  document.getElementById("heroP").textContent=topPage?`Most-cited page: ${pretty(topPage[0])}, cited ${topPage[1]} times.${firsts?` We're the first source on ${firsts} prompt${firsts>1?"s":""}.`:""}`:"No citations in this view yet.";
+  const lastRunHere=runs.filter(x=>R.some(r=>r.run===x)).pop();
+  const lr=R.filter(r=>r.run===lastRunHere);
+  const allCl=new Set(R.map(r=>r.cluster)),lrCl=[...new Set(lr.map(r=>r.cluster))];
+  const covered=!lrCl.length?"no runs yet":lrCl.length===1?`${sh(lrCl[0])} only`:lrCl.length>=allCl.size?"all programmes":lrCl.map(sh).join(", ");
+  document.getElementById("stats").innerHTML=[
+    [fp(pct(vib,aio)),"Citation rate (all runs)",`${vib} of ${aio} AI Overviews<br>of which ${fp(pct(blog,aio))} Acme blog`],
+    [fp(pct(sum(lr,"_vib"),sum(lr,"_aio"))),"Latest run",`${sum(lr,"_vib")} of ${sum(lr,"_aio")} · ${lastRunHere?fd(lastRunHere):"–"} · ${esc(covered)}`],
+    [String(W.length),"Prompts cited",`${W.length} of ${S.length}`]
+  ].map(([v,l,nn])=>`<div class="stat"><div class="v">${v}</div><div class="l">${l}</div><div class="n">${nn}</div></div>`).join("");
+  renderSpot(W);renderTrend(R);renderProg();renderStage();renderBrand();renderWins(W);renderPages(R);renderComp(R);renderGaps(S);
+}
+
+function renderSpot(W){
+  const t=[...W].sort((a,b)=>b.c-a.c||(a.best??99)-(b.best??99)).slice(0,3);
+  const el=document.getElementById("spot");
+  if(!t.length){el.innerHTML=`<div class="empty" style="grid-column:1/-1">No citations in this view yet</div>`;return}
+  el.innerHTML=t.map((o,i)=>{const p=o.pc[0];return`<div class="sp" data-k="${esc(o.k)}" tabindex="0"><div class="rank">0${i+1} · ${esc(sh(o.cl).toUpperCase())}</div><div class="q">${esc(o.prompt)}</div><div class="big">${o.c} of ${o.a}<span>runs cited${o.best?` · up to source #${o.best}`:""}</span></div><div class="pg">${p?`<a class="lnk" href="${esc(p[0])}" target="_blank" rel="noopener">${esc(pretty(p[0]))}</a>`:"AcmeHub domain"}</div></div>`}).join("");
+  el.querySelectorAll(".sp").forEach(s=>{s.onclick=e=>{if(e.target.tagName!=="A")openD(s.dataset.k)};s.onkeydown=e=>{if(e.key==="Enter")openD(s.dataset.k)}});
+}
+
+function renderTrend(R){
+  const days=[...new Set(R.map(r=>r.date))].sort();
+  const pts=days.map(d=>{const x=R.filter(r=>r.date===d),a=sum(x,"_aio");return{d,a,v:pct(sum(x,"_vib"),a),b:pct(sum(x,"_blog"),a)}}).filter(p=>p.a>0);
+  const el=document.getElementById("trend");
+  if(pts.length<2){el.innerHTML=`<div class="empty">Needs two days of runs</div>`;return}
+  const W=Math.max(320,Math.round(el.clientWidth||620)),H=230,L=42,Rt=28,T=30,B=28,mx=Math.max(10,Math.ceil(Math.max(...pts.map(p=>p.v))/5)*5);
+  const x=i=>L+i*(W-L-Rt)/(pts.length-1),y=v=>T+(H-T-B)*(1-v/mx);
+  let g="";for(let k=0;k<=4;k++){const t=mx*k/4;g+=`<line x1="${L}" x2="${W-Rt}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)" ${k?'stroke-dasharray="2 4"':''}/><text x="${L-8}" y="${y(t)+4}" text-anchor="end">${Math.round(t)}%</text>`}
+  const ln=(k,c,w)=>`<polyline fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" points="${pts.map((p,i)=>x(i)+","+y(p[k])).join(" ")}"/>`;
+  const dots=pts.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p.v)}" r="4" fill="var(--brand)" stroke="var(--bg)" stroke-width="2"><title>${fd(p.d)}: ${fp(p.v)} of ${p.a} AI Overviews</title></circle>`).join("");
+  const lp=pts[pts.length-1];
+  const tag=`<text x="${x(pts.length-1)}" y="${y(lp.v)-12}" text-anchor="middle" style="fill:var(--brand);font-weight:800;font-size:12.5px">${fp(lp.v)}</text>`;
+  const xl=pts.map((p,i)=>`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${fd(p.d)}</text>`).join("");
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Citation rate by day">${g}${ln("b","var(--ink3)",2)}${ln("v","var(--brand)",3)}${dots}${tag}${xl}</svg>`;
+}
+
+function renderProg(){
+  const S=scoped(),cl=[...new Set(S.map(r=>r.cluster))];
+  const d=cl.map(c=>{const x=S.filter(r=>r.cluster===c),ps=promptStats(byP(x));return{c,p:ps.length,w:ps.filter(o=>o.c>0).length,r:pct(sum(x,"_vib"),sum(x,"_aio"))}}).sort((a,b)=>b.r-a.r);
+  const mx=Math.max(1,...d.map(z=>z.r));
+  document.getElementById("prog").innerHTML=d.map(z=>`<tr data-c="${z.c}" aria-pressed="${state.cluster===z.c}" tabindex="0"><td class="nm">${esc(lab(z.c))}<small>${z.w} of ${z.p} prompts cited</small></td><td class="bc"><div class="track"><span style="width:${100*z.r/mx}%"></span></div></td><td class="rt">${fp(z.r)}</td></tr>`).join("");
+  document.querySelectorAll("#prog tr").forEach(t=>{const f=()=>{state.cluster=state.cluster===t.dataset.c?null:t.dataset.c;render()};t.onclick=f;t.onkeydown=e=>{if(e.key==="Enter")f()}});
+}
+
+function renderStage(){
+  const S=inSet().filter(r=>(!state.cluster||r.cluster===state.cluster)&&inBrand(r,state.brand));
+  const d=STAGES.map(f=>{const x=S.filter(r=>r.funnel===f),ps=promptStats(byP(x));return{f,p:ps.length,w:ps.filter(o=>o.c>0).length,a:sum(x,"_aio"),r:pct(sum(x,"_vib"),sum(x,"_aio"))}});
+  const mx=Math.max(1,...d.map(z=>z.r));
+  document.getElementById("stage").innerHTML=d.map(z=>`<tr data-f="${z.f}" aria-pressed="${state.funnel===z.f}" tabindex="0"><td class="nm">${z.f} · ${STAGE[z.f]}<small>${z.w} of ${z.p} prompts cited</small></td><td class="bc"><div class="track"><span style="width:${100*z.r/mx}%"></span></div></td><td class="rt">${z.a?fp(z.r):"–"}</td></tr>`).join("");
+  document.querySelectorAll("#stage tr").forEach(t=>{const f=()=>setFunnel(state.funnel===t.dataset.f?"":t.dataset.f);t.onclick=f;t.onkeydown=e=>{if(e.key==="Enter")f()}});
+}
+function renderBrand(){
+  const S=inSet().filter(r=>(!state.cluster||r.cluster===state.cluster)&&(!state.funnel||r.funnel===state.funnel));
+  const stat=b=>{const x=S.filter(r=>inBrand(r,b)),ps=promptStats(byP(x));return{b,p:ps.length,w:ps.filter(o=>o.c>0).length,a:sum(x,"_aio"),r:pct(sum(x,"_vib"),sum(x,"_aio"))}};
+  const top=["branded","non-branded"].map(stat),sub=state.breakdown?["own","partner","competitor","non-branded"].map(stat):[];
+  const mx=Math.max(1,...top.concat(sub).map(z=>z.r));
+  const row=(z,cls)=>`<tr ${cls?`class="${cls}"`:`data-b="${z.b}" aria-pressed="${state.brand===z.b}" tabindex="0"`}><td class="nm">${BRAND[z.b]}<small>${z.w} of ${z.p} prompts cited</small></td><td class="bc"><div class="track"><span style="width:${100*z.r/mx}%"></span></div></td><td class="rt">${z.a?fp(z.r):"–"}</td></tr>`;
+  document.getElementById("brandP").innerHTML=top.map(z=>row(z)).join("")+sub.map(z=>row(z,"sub")).join("");
+  document.querySelectorAll("#brandP tr[data-b]").forEach(t=>{const f=()=>setBrand(state.brand===t.dataset.b?"":t.dataset.b);t.onclick=f;t.onkeydown=e=>{if(e.key==="Enter")f()}});
+  const more=document.getElementById("brandMore");
+  more.textContent=state.breakdown?"Hide breakdown":"Show breakdown";more.setAttribute("aria-expanded",state.breakdown);
+  // prompt counts on the filter buttons, in the current tab, programme and funnel stage
+  const keys=b=>new Set(S.filter(r=>inBrand(r,b)).map(r=>r["prompt key"])).size;
+  document.querySelectorAll("#brand button").forEach(x=>x.textContent=`${x.dataset.b?BRAND[x.dataset.b]:"All"} (${keys(x.dataset.b)})`);
+}
+function setBrand(b){state.brand=b;document.querySelectorAll("#brand button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.b===b));render()}
+function setFunnel(f){state.funnel=f;document.querySelectorAll("#funnel button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));render()}
+
+function renderWins(W){
+  let l=W.filter(o=>!state.q||o.prompt.toLowerCase().includes(state.q));
+  l.sort((a,b)=>b.c-a.c||b.c/b.a-a.c/a.a);
+  const el=document.getElementById("wins");
+  if(!l.length){el.innerHTML=`<tr><td colspan="6" class="empty">Nothing here yet</td></tr>`;return}
+  el.innerHTML=l.map(o=>{const dots=o.v.map(r=>`<b class="${r._failed?"f":r._vib?"c":""}" title="${fd(r.run)} ${r.run.slice(11)}: ${r._failed?"check failed":r._vib?"cited":(!r._aio?"no AI Overview":"not cited")}"></b>`).join("");
+    const p=o.pc[0];
+    return`<tr data-k="${esc(o.k)}"><td class="q">${esc(o.prompt)}${stg(o.fn)}</td><td class="prg hs">${esc(sh(o.cl))}</td><td class="r"><div class="fq">${o.c}/${o.a}<div class="track"><span style="width:${o.a?100*o.c/o.a:0}%"></span></div></div></td><td class="hs"><div class="dots">${dots}</div></td><td>${p?`<a class="lnk" href="${esc(p[0])}" target="_blank" rel="noopener">${esc(pretty(p[0]))}</a>${o.pc.length>1?`<div class="sm">and ${o.pc.length-1} more page${o.pc.length>2?"s":""}</div>`:""}`:`<span class="sm">AcmeHub domain</span>`}</td><td class="r hs" style="font-weight:700">${o.best?"#"+o.best:"–"}</td></tr>`}).join("");
+  el.querySelectorAll("tr[data-k]").forEach(t=>t.onclick=e=>{if(e.target.tagName!=="A")openD(t.dataset.k)});
+}
+
+function renderPages(R){
+  const m=new Map();R.forEach(r=>{if(r._vib&&r["our cited page"]){const u=r["our cited page"];if(!m.has(u))m.set(u,{n:0,p:new Set()});m.get(u).n++;m.get(u).p.add(r.prompt)}});
+  const l=[...m.entries()].sort((a,b)=>b[1].n-a[1].n).slice(0,8);
+  document.getElementById("pages").innerHTML=l.length?l.map(([u,o],i)=>`<div class="pl"><span class="i">${i+1}</span><a class="lnk" href="${esc(u)}" target="_blank" rel="noopener">${esc(pretty(u))}</a><span class="c">${o.n}×</span><span class="s">${o.p.size} prompt${o.p.size>1?"s":""}: ${esc([...o.p].slice(0,2).join(" · "))}${o.p.size>2?" …":""}</span></div>`).join(""):`<div class="empty">No citations in this view yet</div>`;
+}
+
+function renderComp(R){
+  const m=new Map();R.filter(r=>r._aio&&!r._vib).forEach(r=>doms(r).forEach(d=>m.set(d,(m.get(d)||0)+1)));
+  const l=[...m.entries()].sort((a,b)=>b[1]-a[1]).slice(0,10),mx=l.length?l[0][1]:1;
+  document.getElementById("comp").innerHTML=l.length?l.map(([d,c])=>`<div class="cb"><span class="dn" title="${esc(d)}">${esc(d)}</span><div class="track"><span style="width:${100*c/mx}%"></span></div><span class="ct">${c}</span></div>`).join(""):`<div class="empty">No data</div>`;
+}
+
+function renderGaps(S){
+  let l=S.filter(o=>o.c===0&&sum(o.v,"_aio")>0).map(o=>{const m=new Map();o.v.forEach(r=>doms(r).forEach(d=>m.set(d,(m.get(d)||0)+1)));return{...o,ao:sum(o.v,"_aio"),top:[...m.entries()].sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0])}});
+  if(state.q)l=l.filter(o=>o.prompt.toLowerCase().includes(state.q));
+  l.sort((a,b)=>b.ao-a.ao);
+  document.getElementById("gapD").textContent=`${l.length} prompts show an AI Overview that doesn't cite us yet`;
+  document.getElementById("gaps").innerHTML=l.slice(0,20).map(o=>`<tr data-k="${esc(o.k)}"><td class="q">${esc(o.prompt)}${stg(o.fn)}</td><td class="prg hs">${esc(sh(o.cl))}</td><td class="r" style="font-weight:700">${o.ao}</td><td class="sm">${esc(o.top.join(" · "))}</td></tr>`).join("")+(l.length>20?`<tr><td colspan="4" class="sm">Showing 20 of ${l.length}. Use search to find others.</td></tr>`:"");
+  document.querySelectorAll("#gaps tr[data-k]").forEach(t=>t.onclick=()=>openD(t.dataset.k));
+}
+
+const dr=document.getElementById("drawer"),sc=document.getElementById("scrim");
+function openD(k){
+  const v=rows.filter(r=>r["prompt key"]===k).sort((a,b)=>a.run<b.run?1:-1);
+  const c=sum(v,"_vib"),a=sum(v,"_ans"),pc=pages(v),pos=v.filter(r=>r._vib&&r._pos).map(r=>r._pos);
+  dr.innerHTML=`<div class="dh"><button class="x" aria-label="Close">✕</button><div class="kicker">${esc(lab(v[0].cluster))}${stg(v[0].funnel)}</div><h3>${esc(v[0].prompt)}</h3><div class="row"><div><div class="v">${c}/${a}</div><div class="l">runs cited</div></div><div><div class="v">${fp(pct(c,a))}</div><div class="l">citation rate</div></div><div><div class="v">${pos.length?"#"+Math.min(...pos):"–"}</div><div class="l">best position</div></div></div></div>
+  <div class="db">${pc.length?`<div class="sh" style="margin-top:18px"><h2 style="font-size:15px">Pages cited</h2></div>${pc.map(([u,nn])=>`<div class="pl" style="grid-template-columns:1fr auto"><a class="lnk" href="${esc(u)}" target="_blank" rel="noopener">${esc(pretty(u))}</a><span class="c">${nn}×</span></div>`).join("")}`:""}
+  <div class="sh" style="margin-top:22px"><h2 style="font-size:15px">Every run</h2></div>
+  ${v.map(r=>{const st=r._failed?"f":r._vib?"c":"";const t=r._failed?"Check failed, not counted":!r._aio?"No AI Overview shown":r._vib?(r["our cited page"]?`Cited: <a class="lnk" href="${esc(r["our cited page"])}" target="_blank" rel="noopener">${esc(pretty(r["our cited page"]))}</a>${r._pos?`<span class="badge">source #${r._pos}</span>`:""}`:"Cited: AcmeHub domain"):"Not cited";const d=doms(r);return`<div class="hr"><div class="dot ${st}"></div><div><div class="w">${fd(r.run)} · ${r.run.slice(11)} IST</div><div class="t1">${t}</div>${d.length?`<div class="src">Also cited: ${esc(d.join(", "))}</div>`:""}</div></div>`}).join("")}</div>`;
+  dr.querySelector(".x").onclick=closeD;dr.classList.add("on");sc.classList.add("on");dr.setAttribute("aria-hidden","false");dr.scrollTop=0;
+}
+function closeD(){dr.classList.remove("on");sc.classList.remove("on");dr.setAttribute("aria-hidden","true")}
+sc.onclick=closeD;document.addEventListener("keydown",e=>{if(e.key==="Escape")closeD()});
+document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{state.set=b.dataset.v;state.cluster=null;document.querySelectorAll("nav.tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+document.querySelectorAll("#funnel button").forEach(b=>b.onclick=()=>setFunnel(b.dataset.f));
+document.querySelectorAll("#brand button").forEach(b=>b.onclick=()=>setBrand(b.dataset.b));
+document.getElementById("brandMore").onclick=()=>{state.breakdown=!state.breakdown;renderBrand()};
+let rz;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>renderTrend(filtered()),150)});
+document.getElementById("q").oninput=e=>{state.q=e.target.value.trim().toLowerCase();render()};
+render();
+})();
+</script>
+</body>
+</html>

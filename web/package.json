@@ -1,0 +1,9 @@
+{
+  "name": "acme-aio-dashboard",
+  "private": true,
+  "type": "module",
+  "description": "The AI Overview citation dashboard on Vercel: a static page, /api/data from the LookerData tab, basic auth",
+  "engines": {
+    "node": ">=20"
+  }
+}

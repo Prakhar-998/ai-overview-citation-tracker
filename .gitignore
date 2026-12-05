@@ -1,0 +1,28 @@
+CLAUDE.md
+
+# Secrets
+.env
+*.json.key
+service_account*.json
+credentials*.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Run artefacts
+runs/
+data/private/
+
+# Raw SERP captures in the repo root (curated copies live in tests/fixtures/)
+/raw*.json
+/dfs*.json
+# generated dashboard: embeds GSC queries and check results (company data)
+dashboard/
+# Bright Data captures include Google's response headers (set-cookie); kept local, tests skip without them
+tests/fixtures/brightdata/
+
+# macOS Finder metadata
+.DS_Store
