@@ -1,7 +1,7 @@
 # AI Overview Citation Tracker
 
 [![tests](https://github.com/Prakhar-998/ai-overview-citation-tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/Prakhar-998/ai-overview-citation-tracker/actions/workflows/tests.yml)
-![python](https://img.shields.io/badge/python-3.9%2B-blue) ![license](https://img.shields.io/badge/license-MIT-green)
+![python](https://img.shields.io/badge/python-3.10%2B-blue) ![license](https://img.shields.io/badge/license-MIT-green)
 
 **Does Google's AI Overview cite your pages when people search for what you sell?** Search Console
 can't tell you: AI Overview citations don't show up as a separate report. This pipeline measures it
@@ -81,7 +81,7 @@ writes so an interrupted run keeps its results.
 
 | Layer | Tools |
 |---|---|
-| Language | Python 3.9+, type hints, dataclasses |
+| Language | Python 3.10+, type hints, dataclasses |
 | SERP data | Bright Data SERP API, DataForSEO, SERPHouse (adapters with retries and fallback) |
 | LLM | OpenRouter (free models, tried in order) with Gemini as fallback, via a provider chain |
 | Matching | rapidfuzz, URL normalisation, Google redirect unwrapping |
